@@ -1,0 +1,44 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root { color-scheme: dark; --background: oklch(0.12 0.018 250); --foreground: oklch(0.96 0.015 100); --card: oklch(0.16 0.022 250); --card-foreground: oklch(0.96 0.015 100); --popover: oklch(0.15 0.02 250); --popover-foreground: oklch(0.96 0.015 100); --primary: oklch(0.82 0.19 166); --primary-foreground: oklch(0.1 0.02 190); --secondary: oklch(0.2 0.025 250); --secondary-foreground: oklch(0.94 0.02 100); --muted: oklch(0.2 0.025 250); --muted-foreground: oklch(0.7 0.025 245); --accent: oklch(0.24 0.035 250); --accent-foreground: oklch(0.96 0.015 100); --border: oklch(1 0 0 / 12%); --input: oklch(1 0 0 / 14%); --ring: oklch(0.82 0.19 166); --radius: 0.85rem; --glow: oklch(0.82 0.19 166 / 30%); }
+@theme inline { --color-background: var(--background); --color-foreground: var(--foreground); --color-card: var(--card); --color-card-foreground: var(--card-foreground); --color-popover: var(--popover); --color-popover-foreground: var(--popover-foreground); --color-primary: var(--primary); --color-primary-foreground: var(--primary-foreground); --color-secondary: var(--secondary); --color-secondary-foreground: var(--secondary-foreground); --color-muted: var(--muted); --color-muted-foreground: var(--muted-foreground); --color-accent: var(--accent); --color-accent-foreground: var(--accent-foreground); --color-border: var(--border); --color-input: var(--input); --color-ring: var(--ring); }
+* { @apply border-border outline-ring/50; }
+html { scroll-behavior: smooth; }
+.page-transition { animation: page-enter .28s ease-out both; }
+@keyframes page-enter { from { opacity: .35; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+body { @apply bg-background text-foreground; font-family: Arial, Helvetica, sans-serif; }
+.hero-grid { background-image: radial-gradient(circle at 72% 30%, oklch(0.82 0.19 166 / 12%), transparent 28rem), linear-gradient(90deg, transparent 49%, oklch(1 0 0 / 3%) 50%, transparent 51%); }
+.hero-grid::before { content: ''; position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(oklch(1 0 0 / 3%) 1px, transparent 1px), linear-gradient(90deg, oklch(1 0 0 / 3%) 1px, transparent 1px); background-size: 64px 64px; mask-image: linear-gradient(to bottom, black, transparent 75%); }
+.eyebrow { display: flex; align-items: center; gap: .6rem; color: var(--primary); font-size: .7rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; }
+.button-primary, .button-secondary { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; border-radius: .8rem; padding: .8rem 1rem; font-size: .875rem; font-weight: 600; transition: transform .2s, background .2s, border-color .2s; }
+.button-primary { background: var(--primary); color: var(--primary-foreground); box-shadow: 0 0 24px var(--glow); }
+.button-primary:hover { transform: translateY(-1px); filter: brightness(1.05); }
+.button-primary:disabled { cursor: not-allowed; opacity: .5; box-shadow: none; }
+button, a, select, input[type='checkbox'] { transition: filter .2s ease, box-shadow .2s ease, border-color .2s ease, transform .2s ease; }
+button:hover:not(:disabled), a:hover, select:hover, input[type='checkbox']:hover { filter: brightness(1.08); }
+.car-card:hover, .button-secondary:hover, .icon-button:hover { border-color: color-mix(in oklab, var(--primary) 65%, transparent); box-shadow: 0 0 28px var(--glow); }
+.car-card { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.car-card:hover { transform: translateY(-4px); }
+.icon-button { display: inline-grid; size: 2.5rem; place-items: center; border: 1px solid var(--border); border-radius: .8rem; color: var(--muted-foreground); }
+  .wheel-logo { animation: wheel-spin 8s linear infinite; }
+  .rim-wheel { position: relative; display: block; width: 1.6rem; height: 1.6rem; border: 3px solid currentColor; border-radius: 999px; background: radial-gradient(circle at center, currentColor 0 13%, transparent 14% 26%, color-mix(in oklab, currentColor 28%, transparent) 27% 31%, transparent 32%); box-shadow: inset 0 0 0 2px color-mix(in oklab, currentColor 38%, transparent), 0 0 0 1px color-mix(in oklab, currentColor 28%, transparent); }
+  .rim-wheel::before, .rim-wheel::after { content: ''; position: absolute; inset: 3px; border: 1px solid currentColor; border-radius: inherit; opacity: .65; }
+  .rim-spokes { position: absolute; inset: 2px; display: block; }
+  .rim-spokes i { position: absolute; left: 50%; top: 50%; width: 2px; height: 11px; border-radius: 99px; background: currentColor; transform-origin: 50% 100%; }
+  .rim-spokes i:nth-child(1) { transform: translate(-50%, -100%) rotate(0deg); }
+  .rim-spokes i:nth-child(2) { transform: translate(-50%, -100%) rotate(60deg); }
+  .rim-spokes i:nth-child(3) { transform: translate(-50%, -100%) rotate(120deg); }
+  .rim-spokes i:nth-child(4) { transform: translate(-50%, -100%) rotate(180deg); }
+  .rim-spokes i:nth-child(5) { transform: translate(-50%, -100%) rotate(240deg); }
+  .rim-spokes i:nth-child(6) { transform: translate(-50%, -100%) rotate(300deg); }
+  .rim-hub { position: absolute; left: 50%; top: 50%; display: block; width: 5px; height: 5px; border: 1px solid currentColor; border-radius: 999px; background: var(--primary); transform: translate(-50%, -50%); }
+  @keyframes wheel-spin { to { transform: rotate(360deg); } }
+.button-secondary { border: 1px solid var(--border); background: color-mix(in oklab, var(--card) 80%, transparent); color: var(--foreground); }
+.button-secondary:hover { border-color: color-mix(in oklab, var(--primary) 55%, transparent); background: var(--muted); }
+.field { width: 100%; border: 1px solid var(--input); border-radius: .8rem; background: color-mix(in oklab, var(--background) 75%, transparent); padding: .75rem .85rem; color: var(--foreground); outline: none; }
+.field:focus { border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in oklab, var(--primary) 15%, transparent); }
+select.field option { background: var(--card); color: var(--foreground); }
