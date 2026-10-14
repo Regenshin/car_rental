@@ -230,7 +230,7 @@ function AuthModal({ onClose }) {
                 email: String(d.email),
                 password: String(d.password),
                 options: {
-                    emailRedirectTo: ("TURBOPACK compile-time value", "http://localhost:3000/auth/callback") ?? `${window.location.origin}/auth/callback`,
+                    emailRedirectTo: ("TURBOPACK compile-time value", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlmcWVpeGp1a3Z1dWdjaWtva3J4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE5MzQ3NTksImV4cCI6MjEwNzUxMDc1OX0._YGcyGfDbTTqrDANNidU8OORV2k7H2Sny72YFKAaYGA") ?? `${window.location.origin}/auth/callback`,
                     data: {
                         full_name: d.name,
                         phone: d.phone
@@ -249,7 +249,7 @@ function AuthModal({ onClose }) {
     const google = ()=>supabase.auth.signInWithOAuth({
             provider: 'google',
             options: {
-                redirectTo: ("TURBOPACK compile-time value", "http://localhost:3000/auth/callback") ?? `${window.location.origin}/auth/callback`
+                redirectTo: ("TURBOPACK compile-time value", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlmcWVpeGp1a3Z1dWdjaWtva3J4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE5MzQ3NTksImV4cCI6MjEwNzUxMDc1OX0._YGcyGfDbTTqrDANNidU8OORV2k7H2Sny72YFKAaYGA") ?? `${window.location.origin}/auth/callback`
             }
         });
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$4$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2155,7 +2155,7 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f40$
 let client;
 function createClient() {
     if (client) return client;
-    client = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f40$supabase$2b$ssr$40$0$2e$12$2e$7_$40$supabase$2b$supabase$2d$js$40$2$2e$117$2e$3$2f$node_modules$2f40$supabase$2f$ssr$2f$dist$2f$module$2f$createBrowserClient$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["createBrowserClient"])(("TURBOPACK compile-time value", "https://your-project-ref.supabase.co"), ("TURBOPACK compile-time value", "your-publishable-key") ?? __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$4$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$build$2f$polyfills$2f$process$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"].env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
+    client = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f40$supabase$2b$ssr$40$0$2e$12$2e$7_$40$supabase$2b$supabase$2d$js$40$2$2e$117$2e$3$2f$node_modules$2f40$supabase$2f$ssr$2f$dist$2f$module$2f$createBrowserClient$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["createBrowserClient"])(("TURBOPACK compile-time value", "https://yfqeixjukvuugcikokrx.supabase.co"), ("TURBOPACK compile-time value", "sb_publishable_AJDvy3XCu7GF8pXBi5cCNA_TnLT64Ax") ?? __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$4$2e$0_$40$babel$2b$core$40$7$2e$29$2e$7_$40$types$2b$node$40$24$2e$10$2e$4_react$2d$dom$40$19$2e$2$2e$4_react$40$19$2e$2$2e$4_$5f$react$40$19$2e$2$2e$4$2f$node_modules$2f$next$2f$dist$2f$build$2f$polyfills$2f$process$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"].env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
     return client;
 }
 if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelpers !== null) {

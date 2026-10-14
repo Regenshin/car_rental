@@ -1,7 +1,5 @@
 {
   "/about/page": "app/about/page.js",
-  "/contact/page": "app/contact/page.js",
   "/fleet/page": "app/fleet/page.js",
-  "/page": "app/page.js",
-  "/testimonials/page": "app/testimonials/page.js"
+  "/page": "app/page.js"
 }
