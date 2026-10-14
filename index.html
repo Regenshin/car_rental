@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1018">
+<meta name="description" content="drive.ja — premium car rentals across all fourteen parishes of Jamaica. Browse the fleet and book in Jamaican dollars.">
+<meta property="og:title" content="drive.ja — Premium car rentals in Jamaica">
+<meta property="og:description" content="Browse 27 vehicles, compare rates in JMD, and reserve with island-wide pickup.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%232ee6a8'/%3E%3Ccircle cx='12' cy='12' r='6' fill='none' stroke='%2304150f' stroke-width='2'/%3E%3Ccircle cx='12' cy='12' r='2' fill='%2304150f'/%3E%3C/svg%3E">
+<style>
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; }
+  img { max-width: 100%; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<title>drive.ja</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+
+<style>
+/* Layout: full-bleed dark canvas, centred 1120px shell, cards on a 3-up grid
+   that collapses to 1-up on phones. Committed single dark theme — this is a
+   night-drive brand, so both host themes get the same canvas. */
+:root {
+  --bg:        #0b1018;
+  --surface:   #141c27;
+  --surface-2: #1b2532;
+  --line:      rgba(255, 255, 255, 0.11);
+  --line-soft: rgba(255, 255, 255, 0.06);
+  --fg:        #eef3f7;
+  --muted:     #8da0b5;
+  --accent:    #2ee6a8;
+  --accent-dk: #12c288;
+  --accent-ink:#04150f;
+  --glow:      rgba(46, 230, 168, 0.28);
+  --danger:    #ff6b6b;
+
+  --display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --body:    'Hanken Grotesk', system-ui, -apple-system, Segoe UI, sans-serif;
+  --mono:    'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { font-family: var(--display); letter-spacing: -0.035em; text-wrap: balance; margin: 0; }
+
+a { color: inherit; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.shell { width: 100%; max-width: 1120px; margin-inline: auto; padding-inline: 20px; }
+
+/* ------------------------------------------------------------- demo strip */
+.demo-strip {
+  background: linear-gradient(90deg, var(--accent-dk), var(--accent));
+  color: var(--accent-ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-align: center;
+  padding: 9px 20px;
+}
+
+/* ----------------------------------------------------------------- header */
+header.site {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 30;
+  background: rgba(11, 16, 24, 0.86);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--line);
+}
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
+
+.brand { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 700; font-size: 19px; letter-spacing: -0.045em; }
+.brand .dot { color: var(--accent); }
+.badge {
+  display: grid; place-items: center;
+  width: 38px; height: 38px; flex: none;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 0 0 22px var(--glow);
+}
+.rim { animation: spin 9s linear infinite; display: block; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+nav.links { display: none; gap: 26px; font-size: 14px; color: var(--muted); }
+nav.links a { text-decoration: none; }
+nav.links a:hover { color: var(--fg); }
+@media (min-width: 900px) { nav.links { display: flex; } }
+
+/* ---------------------------------------------------------------- buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border-radius: 12px; padding: 12px 16px;
+  font-family: var(--body); font-size: 14px; font-weight: 600; line-height: 1;
+  border: 1px solid transparent; cursor: pointer;
+  transition: transform .18s, filter .18s, background .18s, border-color .18s;
+}
+.btn-primary { background: var(--accent); color: var(--accent-ink); box-shadow: 0 0 22px var(--glow); }
+.btn-primary:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.06); }
+.btn-primary:disabled { opacity: .4; cursor: not-allowed; box-shadow: none; transform: none; }
+.btn-ghost { background: rgba(255,255,255,.03); border-color: var(--line); color: var(--fg); }
+.btn-ghost:hover { border-color: rgba(46,230,168,.5); background: var(--surface-2); }
+.btn-sm { padding: 9px 13px; font-size: 13px; }
+
+/* ------------------------------------------------------------------- hero */
+.hero { position: relative; overflow: hidden; }
+.hero::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    radial-gradient(circle at 74% 28%, rgba(46,230,168,.13), transparent 30rem),
+    linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px);
+  background-size: auto, 62px 62px, 62px 62px;
+  mask-image: linear-gradient(to bottom, #000, transparent 82%);
+}
+.hero-grid { position: relative; display: grid; gap: 40px; padding-block: 56px 64px; }
+@media (min-width: 940px) { .hero-grid { grid-template-columns: .85fr 1.15fr; align-items: center; padding-block: 76px 84px; } }
+
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 9px;
+  font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--accent); margin: 0;
+}
+.pip { width: 7px; height: 7px; border-radius: 99px; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+
+h1.display { font-size: clamp(2.9rem, 9vw, 4.9rem); font-weight: 800; line-height: .94; margin-top: 20px; }
+h1.display em { font-style: normal; color: var(--accent); }
+
+.lede { color: var(--muted); font-size: 17px; line-height: 1.7; max-width: 30rem; margin: 20px 0 0; }
+
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+
+.stats { display: flex; flex-wrap: wrap; gap: 30px; margin: 44px 0 0; padding: 0; list-style: none; }
+.stats dt { font-size: 13px; color: var(--muted); }
+.stats dd { margin: 0 0 2px; font-family: var(--mono); font-size: 25px; font-weight: 600; letter-spacing: -.02em; }
+
+.hero-card {
+  position: relative; border-radius: 26px; overflow: hidden;
+  border: 1px solid var(--line); background: var(--surface);
+  box-shadow: 0 30px 80px rgba(0,0,0,.45);
+}
+.hero-plate {
+  position: absolute; left: 18px; bottom: 18px;
+  background: rgba(4,8,13,.72); backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,.14); border-radius: 15px;
+  padding: 12px 15px;
+}
+.hero-plate .k { font-size: 11px; color: var(--muted); letter-spacing: .12em; text-transform: uppercase; }
+.hero-plate .v { font-family: var(--display); font-weight: 700; font-size: 17px; margin-top: 2px; }
+.hero-plate .p { font-family: var(--mono); font-size: 14px; color: var(--accent); margin-top: 2px; }
+
+/* ------------------------------------------------------------------ marks */
+.art { display: block; width: 100%; height: 100%; }
+.art-wrap { position: relative; background: linear-gradient(152deg, #1d2a38 0%, #10171f 72%); }
+.art-wrap::after {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle at 28% 22%, rgba(46,230,168,.18), transparent 62%);
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------------ value */
+.value { display: grid; gap: 14px; padding-block: 8px 44px; }
+@media (min-width: 760px) { .value { grid-template-columns: repeat(3, 1fr); } }
+.vcard { border: 1px solid var(--line); background: var(--surface); border-radius: 20px; padding: 22px; }
+.vcard h3 { font-size: 17px; margin-top: 14px; }
+.vcard p { color: var(--muted); font-size: 14.5px; margin: 7px 0 0; }
+
+/* ------------------------------------------------------------------ fleet */
+.section-head { display: flex; flex-direction: column; gap: 6px; margin-bottom: 22px; }
+.section-head h2 { font-size: clamp(1.9rem, 4.4vw, 2.6rem); font-weight: 700; }
+
+.controls { display: grid; gap: 10px; }
+@media (min-width: 720px) { .controls { grid-template-columns: 1fr 190px 190px; } }
+
+.field {
+  width: 100%; min-width: 0;
+  border: 1px solid var(--line); border-radius: 12px;
+  background: rgba(255,255,255,.035);
+  color: var(--fg); font-family: var(--body); font-size: 14.5px;
+  padding: 11px 13px;
+  transition: border-color .18s, box-shadow .18s;
+}
+.field::placeholder { color: #67788c; }
+.field:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(46,230,168,.16); }
+select.field { cursor: pointer; appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; padding-right: 34px; }
+select.field option { background: var(--surface-2); color: var(--fg); }
+.search-wrap { position: relative; }
+.search-wrap .field { padding-left: 38px; }
+.search-wrap svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+
+.count { color: var(--muted); font-size: 13.5px; margin: 14px 0 0; font-variant-numeric: tabular-nums; }
+
+.grid { display: grid; gap: 18px; margin-top: 18px; }
+@media (min-width: 680px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+
+.card {
+  display: flex; flex-direction: column;
+  border: 1px solid var(--line); border-radius: 20px; overflow: hidden;
+  background: var(--surface);
+  transition: transform .22s, border-color .22s, box-shadow .22s;
+}
+.card:hover { transform: translateY(-4px); border-color: rgba(46,230,168,.55); box-shadow: 0 0 30px var(--glow); }
+.card-art { position: relative; aspect-ratio: 1.5; }
+.chips { position: absolute; inset-inline: 14px; bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.chip { background: rgba(4,8,13,.7); backdrop-filter: blur(8px); border-radius: 99px; padding: 5px 11px; font-size: 11.5px; }
+.chip-price { background: var(--accent); color: var(--accent-ink); font-family: var(--mono); font-weight: 600; }
+.card-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
+.card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.card-brand { font-size: 11px; letter-spacing: .15em; text-transform: uppercase; color: var(--accent); margin: 0; }
+.card-model { font-size: 19px; font-weight: 700; margin-top: 3px; }
+.card-year { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.specs { display: flex; flex-wrap: wrap; gap: 14px; margin: 16px 0 0; padding: 0; list-style: none; font-size: 12.5px; color: var(--muted); }
+.specs li { display: flex; align-items: center; gap: 6px; }
+.card .btn { margin-top: 18px; width: 100%; }
+
+.empty { border: 1px dashed var(--line); border-radius: 20px; background: rgba(255,255,255,.02); padding: 54px 24px; text-align: center; margin-top: 18px; }
+.empty h3 { font-size: 19px; margin-top: 14px; }
+.empty p { color: var(--muted); font-size: 14.5px; max-width: 26rem; margin: 8px auto 0; }
+
+/* ------------------------------------------------------------------ steps */
+.steps { display: grid; gap: 14px; counter-reset: step; padding: 0; margin: 0; list-style: none; }
+@media (min-width: 760px) { .steps { grid-template-columns: repeat(4, 1fr); } }
+.steps li { border: 1px solid var(--line); background: var(--surface); border-radius: 20px; padding: 22px; }
+.steps .n { font-family: var(--mono); font-size: 13px; color: var(--accent); font-weight: 600; }
+.steps h3 { font-size: 16.5px; margin-top: 16px; }
+.steps p { color: var(--muted); font-size: 14px; margin: 7px 0 0; }
+
+/* ----------------------------------------------------------------- footer */
+footer.site { border-top: 1px solid var(--line); margin-top: 68px; }
+.foot { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between; padding-block: 28px; color: var(--muted); font-size: 13.5px; }
+
+/* ------------------------------------------------------------------ modal */
+.scrim {
+  position: fixed; inset: 0; z-index: 60;
+  background: rgba(2, 5, 9, .76); backdrop-filter: blur(6px);
+  display: grid; place-items: center;
+  padding: 18px; overflow-y: auto;
+}
+.sheet {
+  position: relative; width: 100%; max-width: 560px; margin: auto;
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 24px; padding: 26px;
+  box-shadow: 0 30px 90px rgba(0,0,0,.6);
+}
+.x {
+  position: absolute; right: 16px; top: 16px;
+  display: grid; place-items: center; width: 38px; height: 38px;
+  border-radius: 11px; border: 1px solid var(--line);
+  background: transparent; color: var(--muted); cursor: pointer;
+}
+.x:hover { color: var(--fg); border-color: rgba(46,230,168,.55); }
+
+.sheet-head { display: flex; gap: 15px; margin-top: 16px; }
+.sheet-thumb { width: 104px; height: 70px; flex: none; border-radius: 15px; overflow: hidden; }
+.sheet-head h2 { font-size: 22px; font-weight: 700; }
+.sheet-head .rate { font-family: var(--mono); color: var(--accent); font-size: 14.5px; margin-top: 3px; }
+.sheet-head .meta { color: var(--muted); font-size: 13px; margin-top: 2px; }
+
+.form-grid { display: grid; gap: 14px; margin-top: 24px; }
+@media (min-width: 540px) { .form-grid { grid-template-columns: 1fr 1fr; } .span2 { grid-column: 1 / -1; } }
+label.lbl { font-size: 13.5px; display: block; }
+label.lbl .field { margin-top: 7px; }
+
+.total {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+  background: rgba(255,255,255,.04); border-radius: 15px; padding: 15px; margin-top: 20px;
+}
+.total .calc { font-size: 13.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.total .sum { font-family: var(--mono); font-size: 22px; font-weight: 600; }
+
+.agree { display: flex; gap: 11px; margin-top: 18px; font-size: 13.5px; color: var(--muted); }
+.agree input { margin-top: 3px; accent-color: var(--accent); width: 17px; height: 17px; flex: none; }
+
+.done { text-align: center; padding: 26px 0 10px; }
+.done .tick { width: 62px; height: 62px; margin: 0 auto; border-radius: 99px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; }
+.done h2 { font-size: 25px; margin-top: 20px; }
+.done p { color: var(--muted); margin: 10px auto 0; max-width: 24rem; }
+.receipt { text-align: left; background: rgba(255,255,255,.04); border-radius: 15px; padding: 15px; margin-top: 22px; font-size: 13.5px; }
+.receipt div { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; }
+.receipt .k { color: var(--muted); }
+.receipt .v { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+.sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+</style>
+
+<div class="demo-strip">
+  Interactive preview of drive.ja — sample fleet, payments simulated
+</div>
+
+<header class="site">
+  <div class="shell bar">
+    <a class="brand" href="#top">
+      <span class="badge">
+        <svg class="rim" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2.4"/>
+          <circle cx="12" cy="12" r="6"  stroke="currentColor" stroke-width="1.1" opacity=".65"/>
+          <circle cx="12" cy="12" r="2.4" fill="currentColor"/>
+          <g stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <path d="M12 4.2v3.2M12 16.6v3.2M4.2 12h3.2M16.6 12h3.2"/>
+            <path d="M6.6 6.6l2.2 2.2M15.2 15.2l2.2 2.2M17.4 6.6l-2.2 2.2M8.8 15.2l-2.2 2.2" opacity=".55"/>
+          </g>
+        </svg>
+      </span>
+      <span>drive<span class="dot">.ja</span></span>
+    </a>
+
+    <nav class="links" aria-label="Primary">
+      <a href="#fleet">Fleet</a>
+      <a href="#how">How it works</a>
+      <a href="#locations">Locations</a>
+    </nav>
+
+    <a href="#fleet" class="btn btn-primary btn-sm">Explore the fleet</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ------------------------------------------------------------- hero -->
+  <section class="hero">
+    <div class="shell hero-grid">
+      <div>
+        <p class="eyebrow"><span class="pip"></span> Premium mobility, island wide</p>
+        <h1 class="display">Move different<em>.</em></h1>
+        <p class="lede">
+          Rent the car that matches your next chapter. Curated vehicles, transparent
+          Jamaican-dollar pricing, and pickup points in all fourteen parishes.
+        </p>
+
+        <div class="cta-row">
+          <a href="#fleet" class="btn btn-primary">Browse 27 vehicles</a>
+          <a href="#how" class="btn btn-ghost">How it works</a>
+        </div>
+
+        <dl class="stats">
+          <div><dd id="statCars">27</dd><dt>vehicles ready</dt></div>
+          <div><dd>14</dd><dt>parishes covered</dt></div>
+          <div><dd id="statFrom">J$8,000</dd><dt>per day, from</dt></div>
+        </dl>
+      </div>
+
+      <div class="hero-card">
+        <div class="art-wrap" style="aspect-ratio:1.42" id="heroArt"></div>
+        <div class="hero-plate">
+          <div class="k">Featured drive</div>
+          <div class="v" id="heroName">Toyota Land Cruiser Prado</div>
+          <div class="p" id="heroPrice">J$22,000 / day</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------------ value -->
+  <section class="shell value">
+    <div class="vcard">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2ee6a8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="2.5"/><path d="M2 10.5h20"/><path d="M6 15h4"/></svg>
+      <h3>Transparent JMD pricing</h3>
+      <p>The daily rate you see is the rate you pay. Your total updates as you change the number of days.</p>
+    </div>
+    <div class="vcard">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2ee6a8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5.5-8 12-8 12s-8-6.5-8-12a8 8 0 1116 0z"/><circle cx="12" cy="10" r="2.8"/></svg>
+      <h3>Island-wide pickup</h3>
+      <p>Choose a parish and town that suits your route, from Negril in the west to Port Antonio in the east.</p>
+    </div>
+    <div class="vcard">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2ee6a8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l8 3.3v5.6c0 5-3.4 9.3-8 10.6-4.6-1.3-8-5.6-8-10.6V5.8z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>
+      <h3>Verified vehicles</h3>
+      <p>Every listed car passes an ownership, condition and insurance review before it reaches the fleet.</p>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------------ fleet -->
+  <section class="shell" id="fleet" style="scroll-margin-top:84px;padding-block:28px 12px">
+    <div class="section-head">
+      <p class="eyebrow">The collection</p>
+      <h2>Find your frequency.</h2>
+    </div>
+
+    <div class="controls">
+      <div class="search-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <label class="sr" for="q">Search cars</label>
+        <input id="q" class="field" type="search" placeholder="Search by brand or model">
+      </div>
+      <div>
+        <label class="sr" for="fBrand">Filter by brand</label>
+        <select id="fBrand" class="field"></select>
+      </div>
+      <div>
+        <label class="sr" for="fCat">Filter by category</label>
+        <select id="fCat" class="field"></select>
+      </div>
+    </div>
+
+    <p class="count" id="count" role="status"></p>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- -------------------------------------------------------------- how -->
+  <section class="shell" id="how" style="scroll-margin-top:84px;padding-block:58px 0">
+    <div class="section-head">
+      <p class="eyebrow">The drive.ja guide</p>
+      <h2>From click to keys.</h2>
+    </div>
+    <ol class="steps">
+      <li><span class="n">01</span><h3>Choose your car</h3><p>Browse the fleet, compare categories and pick the ride that fits your route.</p></li>
+      <li><span class="n">02</span><h3>Set the days</h3><p>Tell us how long you need it. The Jamaican-dollar total updates instantly.</p></li>
+      <li><span class="n">03</span><h3>Pick up locally</h3><p>Choose a parish and town so the handoff happens close to where you are.</p></li>
+      <li><span class="n">04</span><h3>Drive</h3><p>Accept the care agreement, confirm, and the keys are ready for you.</p></li>
+    </ol>
+  </section>
+
+  <!-- -------------------------------------------------------- locations -->
+  <section class="shell" id="locations" style="scroll-margin-top:84px;padding-block:58px 0">
+    <div class="section-head">
+      <p class="eyebrow">Pickup network</p>
+      <h2>Start close to where you are.</h2>
+    </div>
+    <div class="grid" id="parishGrid"></div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="shell foot">
+    <span>© 2026 drive.ja — premium car rentals, Jamaica.</span>
+    <span>hello@drive.ja · +1 (876) 555-0147</span>
+  </div>
+</footer>
+
+<div id="modalRoot"></div>
+
+<script>
+/* ------------------------------------------------------------------ data */
+const PARISHES = [
+  ['Kingston',        ['Kingston','Half Way Tree','New Kingston','Port Royal'],        'The city starting point for business, nightlife and quick escapes.'],
+  ['Saint Andrew',    ['Papine','Mona','Constant Spring','Cross Roads'],               'Uptown pickups minutes from the Blue Mountain foothills.'],
+  ['Saint Thomas',    ['Morant Bay','Yallahs','Golden Grove','Port Morant'],           'The eastern route toward Reach Falls and the coast road.'],
+  ['Portland',        ['Port Antonio','Buff Bay','Hope Bay','Manchioneal'],            'Lush mountain roads and the island’s quietest corners.'],
+  ['Saint Mary',      ['Port Maria','Annotto Bay','Highgate','Gayle'],                 'Banana-coast scenery and a gentle pace.'],
+  ['Saint Ann',       ['Ocho Rios','Brown’s Town','Saint Ann’s Bay','Discovery Bay'], 'Waterfalls, coastlines and a relaxed north-shore rhythm.'],
+  ['Trelawny',        ['Falmouth','Duncans','Wakefield','Clarks Town'],                'Georgian streets, river tours and north-coast calm.'],
+  ['Saint James',     ['Montego Bay','Sandy Bay','Hopewell','Cambridge'],              'Airport arrivals, beach days and west-coast adventures.'],
+  ['Hanover',         ['Lucea','Green Island','Cauldwell','Chester Castle'],           'Quiet western harbours and the road to Negril.'],
+  ['Westmoreland',    ['Savanna-la-Mar','Negril','Bluefields','Little London'],        'Sunset routes, long beaches and an easy westward drive.'],
+  ['Saint Elizabeth', ['Black River','Santa Cruz','Nain','Malvern'],                   'South-coast beaches, safari rivers and open country.'],
+  ['Manchester',      ['Mandeville','Christiana','Porus','Williamsfield'],             'Cooler highland drives and a central starting point.'],
+  ['Clarendon',       ['May Pen','Spaldings','Chapelton','Frankfield'],                'Central-plains access for cross-island journeys.'],
+  ['Saint Catherine', ['Spanish Town','Portmore','Old Harbour','Linstead'],            'Commuter-friendly pickups close to the highway network.'],
+];
+
+// brand, model, year, category, seats, transmission, fuel, JMD/day, featured
+const CARS = [
+  ['Toyota','Land Cruiser Prado',2023,'SUV',7,'Automatic','Diesel',22000,true],
+  ['BMW','X5 M Sport',2023,'Luxury SUV',5,'Automatic','Petrol',26000,true],
+  ['Mercedes-Benz','C-Class AMG Line',2024,'Luxury Sedan',5,'Automatic','Petrol',24000,true],
+  ['Land Rover','Range Rover Velar',2023,'Luxury SUV',5,'Automatic','Petrol',28000,true],
+  ['Lexus','RX 350',2023,'Luxury SUV',5,'Automatic','Petrol',27000,true],
+  ['Toyota','RAV4 Hybrid',2024,'Crossover',5,'Automatic','Hybrid',18000,false],
+  ['Ford','Ranger Wildtrak',2023,'Pickup',5,'Automatic','Diesel',19000,false],
+  ['Honda','CR-V Touring',2023,'Crossover',5,'Automatic','Petrol',17500,false],
+  ['Toyota','Corolla Altis',2024,'Sedan',5,'Automatic','Petrol',11000,false],
+  ['Honda','Civic Sport',2023,'Sedan',5,'Automatic','Petrol',12500,false],
+  ['Nissan','X-Trail',2022,'SUV',7,'Automatic','Petrol',16000,false],
+  ['Suzuki','Vitara',2023,'Compact SUV',5,'Automatic','Petrol',13000,false],
+  ['Kia','Sportage',2024,'Crossover',5,'Automatic','Petrol',15500,false],
+  ['Hyundai','Tucson',2023,'Crossover',5,'Automatic','Hybrid',16500,false],
+  ['Toyota','Hiace Commuter',2022,'Van',14,'Manual','Diesel',21000,false],
+  ['Nissan','Note e-Power',2023,'Hatchback',5,'Automatic','Hybrid',9500,false],
+  ['Suzuki','Swift',2023,'Hatchback',5,'Automatic','Petrol',8500,false],
+  ['Toyota','Yaris Cross',2024,'Compact SUV',5,'Automatic','Hybrid',12000,false],
+  ['Mazda','CX-5 Grand Touring',2023,'Crossover',5,'Automatic','Petrol',17000,false],
+  ['Mitsubishi','Pajero Sport',2022,'SUV',7,'Automatic','Diesel',20000,false],
+  ['Audi','Q5 Quattro',2023,'Luxury SUV',5,'Automatic','Petrol',25000,false],
+  ['Tesla','Model 3 Long Range',2024,'Electric Sedan',5,'Automatic','Electric',23000,false],
+  ['Volkswagen','Tiguan',2023,'Crossover',5,'Automatic','Petrol',16000,false],
+  ['Isuzu','D-Max',2022,'Pickup',5,'Manual','Diesel',17500,false],
+  ['Toyota','Fortuner',2023,'SUV',7,'Automatic','Diesel',21500,false],
+  ['Honda','Fit',2022,'Hatchback',5,'Automatic','Petrol',8000,false],
+  ['Jeep','Wrangler Rubicon',2023,'Off-road',5,'Automatic','Petrol',24500,false],
+].map((c, i) => ({
+  id: 'car-' + i, brand: c[0], model: c[1], year: c[2], category: c[3],
+  seats: c[4], transmission: c[5], fuel: c[6], price: c[7], featured: c[8],
+}));
+
+/* ----------------------------------------------------------- formatting */
+// Built by hand rather than Intl: ICU data varies by device and some
+// browsers render the en-JM currency as "JMD 22,000" instead of "J$22,000".
+const money = (n) => 'J$' + Math.round(n).toLocaleString('en-US');
+
+/* ------------------------------------------------- generated car artwork */
+const SILHOUETTES = {
+  sedan:  'M8,58 C8,49 12,46 20,45 L52,40 C62,30 74,26 92,26 L118,26 C134,26 146,30 156,40 L182,45 C190,47 192,50 192,58 Z',
+  suv:    'M8,58 C8,47 11,44 18,43 L46,40 C52,26 62,20 80,20 L126,20 C142,20 152,26 158,40 L184,43 C190,45 192,48 192,58 Z',
+  pickup: 'M8,58 C8,48 11,45 18,44 L44,40 C50,28 60,22 76,22 L104,22 C112,22 116,26 116,34 L116,40 L188,40 C191,40 192,42 192,46 L192,58 Z',
+  hatch:  'M12,58 C12,49 15,46 22,45 L50,40 C58,28 70,23 88,23 L116,23 C134,23 148,30 158,44 L176,47 C184,49 186,52 186,58 Z',
+  van:    'M10,58 L10,26 C10,21 13,18 20,18 L120,18 C134,18 146,24 156,38 L182,43 C189,45 191,48 191,58 Z',
+};
+const AXLES = { sedan:[52,150], suv:[52,150], pickup:[48,154], hatch:[52,148], van:[48,152] };
+
+function shapeFor(category) {
+  const c = category.toLowerCase();
+  if (c.includes('van')) return 'van';
+  if (c.includes('pickup')) return 'pickup';
+  if (c.includes('hatch')) return 'hatch';
+  if (c.includes('suv') || c.includes('off-road')) return 'suv';
+  if (c.includes('crossover')) return 'suv';
+  if (c.includes('sedan')) return 'sedan';
+  return 'sedan';
+}
+
+function carArt(car) {
+  const key = shapeFor(car.category);
+  const [ax1, ax2] = AXLES[key];
+  const wheel = (cx) =>
+    '<circle cx="' + cx + '" cy="58" r="12.5" fill="#070c12"/>' +
+    '<circle cx="' + cx + '" cy="58" r="12.5" fill="none" stroke="#2ee6a8" stroke-width="1.6" opacity=".85"/>' +
+    '<circle cx="' + cx + '" cy="58" r="5"  fill="none" stroke="#2ee6a8" stroke-width="1.2" opacity=".5"/>';
+
+  return (
+    '<svg class="art" viewBox="0 0 200 80" role="img" aria-label="' +
+      car.brand + ' ' + car.model + '">' +
+      '<path d="' + SILHOUETTES[key] + '" fill="#273647"/>' +
+      '<path d="' + SILHOUETTES[key] + '" fill="none" stroke="#3d5366" stroke-width="1.1"/>' +
+      wheel(ax1) + wheel(ax2) +
+      '<path d="M8,60 L192,60" stroke="#2ee6a8" stroke-width="1" opacity=".3"/>' +
+    '</svg>'
+  );
+}
+
+/* ------------------------------------------------------------- rendering */
+const grid    = document.getElementById('grid');
+const countEl = document.getElementById('count');
+const qEl     = document.getElementById('q');
+const brandEl = document.getElementById('fBrand');
+const catEl   = document.getElementById('fCat');
+
+function fillSelect(el, values, allLabel) {
+  el.innerHTML =
+    '<option value="">' + allLabel + '</option>' +
+    values.map((v) => '<option value="' + v + '">' + v + '</option>').join('');
+}
+
+fillSelect(brandEl, [...new Set(CARS.map((c) => c.brand))].sort(), 'All brands');
+fillSelect(catEl,   [...new Set(CARS.map((c) => c.category))].sort(), 'All categories');
+
+const ICON = {
+  seats: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.4 2.7-5.5 6-5.5s6 2.1 6 5.5"/><path d="M17 11.5a3 3 0 100-5.6"/><path d="M19 20c0-2.4-1-4.2-2.6-5.2"/></svg>',
+  gear:  '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 4v16M17 4v16M7 12h10"/><circle cx="7" cy="4" r="1.6"/><circle cx="17" cy="4" r="1.6"/></svg>',
+  fuel:  '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V5a2 2 0 012-2h6a2 2 0 012 2v15"/><path d="M3 20h12"/><path d="M14 9h3.5a2 2 0 012 2v5a1.6 1.6 0 003.2 0V10l-2.4-2.6"/></svg>',
+};
+
+function cardHtml(car) {
+  return (
+    '<article class="card">' +
+      '<div class="card-art art-wrap">' + carArt(car) +
+        '<div class="chips">' +
+          '<span class="chip">' + car.category + '</span>' +
+          '<span class="chip chip-price">' + money(car.price) + ' / day</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="card-body">' +
+        '<div class="card-top">' +
+          '<div>' +
+            '<p class="card-brand">' + car.brand + '</p>' +
+            '<h3 class="card-model">' + car.model + '</h3>' +
+          '</div>' +
+          '<span class="card-year">' + car.year + '</span>' +
+        '</div>' +
+        '<ul class="specs">' +
+          '<li>' + ICON.seats + car.seats + ' seats</li>' +
+          '<li>' + ICON.gear + car.transmission + '</li>' +
+          '<li>' + ICON.fuel + car.fuel + '</li>' +
+        '</ul>' +
+        '<button class="btn btn-primary" data-rent="' + car.id + '">Rent this car</button>' +
+      '</div>' +
+    '</article>'
+  );
+}
+
+function render() {
+  const q = qEl.value.trim().toLowerCase();
+  const b = brandEl.value;
+  const c = catEl.value;
+
+  const matches = CARS.filter((car) => {
+    if (b && car.brand !== b) return false;
+    if (c && car.category !== c) return false;
+    if (!q) return true;
+    return (car.brand + ' ' + car.model + ' ' + car.category).toLowerCase().includes(q);
+  });
+
+  countEl.textContent =
+    matches.length + (matches.length === 1 ? ' vehicle' : ' vehicles') + ' available';
+
+  if (matches.length === 0) {
+    grid.style.display = 'block';
+    grid.innerHTML =
+      '<div class="empty">' +
+        '<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#8da0b5" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M9 9l4 4M13 9l-4 4"/></svg>' +
+        '<h3>No cars match that search</h3>' +
+        '<p>Try a different brand or category — the fleet runs from compact hatchbacks to fourteen-seat vans.</p>' +
+        '<button class="btn btn-ghost" id="clearFilters" style="margin-top:20px">Clear filters</button>' +
+      '</div>';
+    document.getElementById('clearFilters').addEventListener('click', () => {
+      qEl.value = ''; brandEl.value = ''; catEl.value = ''; render();
+    });
+    return;
+  }
+
+  grid.style.display = '';
+  grid.innerHTML = matches.map(cardHtml).join('');
+}
+
+[qEl, brandEl, catEl].forEach((el) => el.addEventListener('input', render));
+render();
+
+/* hero + stats */
+const hero = CARS.find((c) => c.featured);
+document.getElementById('heroArt').innerHTML = carArt(hero);
+document.getElementById('heroName').textContent = hero.brand + ' ' + hero.model;
+document.getElementById('heroPrice').textContent = money(hero.price) + ' / day';
+document.getElementById('statCars').textContent = CARS.length;
+document.getElementById('statFrom').textContent = money(Math.min(...CARS.map((c) => c.price)));
+
+/* parishes */
+document.getElementById('parishGrid').innerHTML = PARISHES.slice(0, 6).map(([name, towns, note]) =>
+  '<article class="card" style="padding:22px">' +
+    '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2ee6a8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg>' +
+    '<h3 style="font-family:var(--display);font-size:20px;font-weight:700;margin-top:16px">' + name + '</h3>' +
+    '<p style="color:#2ee6a8;font-size:13px;margin:6px 0 0">' + towns.join(' · ') + '</p>' +
+    '<p style="color:var(--muted);font-size:14px;margin:12px 0 0">' + note + '</p>' +
+  '</article>'
+).join('');
+
+/* ---------------------------------------------------------------- modal */
+const modalRoot = document.getElementById('modalRoot');
+let lastFocused = null;
+
+function closeModal() {
+  modalRoot.innerHTML = '';
+  document.body.style.overflow = '';
+  document.removeEventListener('keydown', onModalKey);
+  if (lastFocused) lastFocused.focus();
+}
+
+function onModalKey(event) {
+  if (event.key === 'Escape') { closeModal(); return; }
+  if (event.key !== 'Tab') return;
+
+  const focusables = modalRoot.querySelectorAll(
+    'button, input, select, textarea, a[href], [tabindex]:not([tabindex="-1"])'
+  );
+  if (!focusables.length) return;
+
+  const first = focusables[0];
+  const last = focusables[focusables.length - 1];
+  if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+  else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+}
+
+function openBooking(car) {
+  lastFocused = document.activeElement;
+  document.body.style.overflow = 'hidden';
+
+  const state = { days: 3, parishIndex: 0, townIndex: 0, agreed: false };
+
+  modalRoot.innerHTML =
+    '<div class="scrim" id="scrim">' +
+      '<div class="sheet" role="dialog" aria-modal="true" aria-label="Reserve the ' + car.brand + ' ' + car.model + '">' +
+        '<button class="x" id="closeBtn" aria-label="Close">' +
+          '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>' +
+        '</button>' +
+        '<p class="eyebrow">Reserve your ride</p>' +
+        '<div class="sheet-head">' +
+          '<div class="sheet-thumb art-wrap">' + carArt(car) + '</div>' +
+          '<div>' +
+            '<h2>' + car.brand + ' ' + car.model + '</h2>' +
+            '<div class="rate">' + money(car.price) + ' / day</div>' +
+            '<div class="meta">' + car.year + ' · ' + car.transmission + ' · ' + car.seats + ' seats · ' + car.fuel + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="form-grid">' +
+          '<label class="lbl">Days<input id="mDays" class="field" type="number" min="1" max="90" value="3"></label>' +
+          '<label class="lbl">Parish<select id="mParish" class="field">' +
+            PARISHES.map(([n], i) => '<option value="' + i + '">' + n + '</option>').join('') +
+          '</select></label>' +
+          '<label class="lbl span2">Pickup town<select id="mTown" class="field"></select></label>' +
+        '</div>' +
+        '<div class="total">' +
+          '<span class="calc" id="mCalc"></span>' +
+          '<strong class="sum" id="mTotal"></strong>' +
+        '</div>' +
+        '<label class="agree">' +
+          '<input type="checkbox" id="mAgree">' +
+          '<span>I agree to return the vehicle in the same condition. Any damage will incur an additional charge.</span>' +
+        '</label>' +
+        '<button class="btn btn-primary" id="mConfirm" style="width:100%;margin-top:20px" disabled>Confirm reservation</button>' +
+      '</div>' +
+    '</div>';
+
+  const daysEl   = document.getElementById('mDays');
+  const parishEl = document.getElementById('mParish');
+  const townEl   = document.getElementById('mTown');
+  const calcEl   = document.getElementById('mCalc');
+  const totalEl  = document.getElementById('mTotal');
+  const agreeEl  = document.getElementById('mAgree');
+  const okEl     = document.getElementById('mConfirm');
+
+  function fillTowns() {
+    townEl.innerHTML = PARISHES[state.parishIndex][1]
+      .map((t, i) => '<option value="' + i + '">' + t + '</option>').join('');
+    state.townIndex = 0;
+  }
+
+  function refresh() {
+    const total = car.price * state.days;
+    calcEl.textContent =
+      money(car.price) + ' × ' + state.days + (state.days === 1 ? ' day' : ' days');
+    totalEl.textContent = money(total);
+    okEl.disabled = !state.agreed;
+  }
+
+  fillTowns();
+  refresh();
+
+  daysEl.addEventListener('input', () => {
+    const next = parseInt(daysEl.value, 10);
+    state.days = Number.isNaN(next) ? 1 : Math.min(90, Math.max(1, next));
+    if (String(state.days) !== daysEl.value) daysEl.value = state.days;
+    refresh();
+  });
+  parishEl.addEventListener('change', () => {
+    state.parishIndex = Number(parishEl.value);
+    fillTowns();
+  });
+  townEl.addEventListener('change', () => { state.townIndex = Number(townEl.value); });
+  agreeEl.addEventListener('change', () => { state.agreed = agreeEl.checked; refresh(); });
+
+  document.getElementById('closeBtn').addEventListener('click', closeModal);
+  document.getElementById('scrim').addEventListener('mousedown', (event) => {
+    if (event.target.id === 'scrim') closeModal();
+  });
+  document.addEventListener('keydown', onModalKey);
+
+  okEl.addEventListener('click', () => {
+    const parish = PARISHES[state.parishIndex][0];
+    const town = PARISHES[state.parishIndex][1][state.townIndex];
+    showConfirmation(car, state.days, parish, town);
+  });
+
+  daysEl.focus();
+}
+
+function showConfirmation(car, days, parish, town) {
+  const total = car.price * days;
+  const reference = 'DJA-' + String(Math.floor(1000 + Math.random() * 9000));
+
+  modalRoot.innerHTML =
+    '<div class="scrim" id="scrim">' +
+      '<div class="sheet" role="dialog" aria-modal="true" aria-label="Reservation confirmed">' +
+        '<button class="x" id="closeBtn" aria-label="Close">' +
+          '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>' +
+        '</button>' +
+        '<div class="done">' +
+          '<div class="tick"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.5 5.5L20 7"/></svg></div>' +
+          '<h2>Your ride is reserved.</h2>' +
+          '<p>The ' + car.brand + ' ' + car.model + ' will be ready for you in ' + town + ', ' + parish + '.</p>' +
+          '<div class="receipt">' +
+            '<div><span class="k">Reference</span><span class="v">' + reference + '</span></div>' +
+            '<div><span class="k">Vehicle</span><span class="v">' + car.brand + ' ' + car.model + '</span></div>' +
+            '<div><span class="k">Pickup</span><span class="v">' + town + '</span></div>' +
+            '<div><span class="k">Duration</span><span class="v">' + days + (days === 1 ? ' day' : ' days') + '</span></div>' +
+            '<div style="border-top:1px solid var(--line);margin-top:6px;padding-top:10px">' +
+              '<span class="k">Total</span><span class="v" style="font-size:17px;color:var(--accent)">' + money(total) + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<p style="font-size:12.5px;margin-top:16px">Payment is simulated in this preview — nothing was charged.</p>' +
+          '<button class="btn btn-primary" id="doneBtn" style="width:100%;margin-top:20px">Back to the fleet</button>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+
+  document.getElementById('closeBtn').addEventListener('click', closeModal);
+  document.getElementById('doneBtn').addEventListener('click', closeModal);
+  document.getElementById('scrim').addEventListener('mousedown', (event) => {
+    if (event.target.id === 'scrim') closeModal();
+  });
+  document.getElementById('doneBtn').focus();
+}
+
+document.addEventListener('click', (event) => {
+  const trigger = event.target.closest('[data-rent]');
+  if (!trigger) return;
+  const car = CARS.find((c) => c.id === trigger.getAttribute('data-rent'));
+  if (car) openBooking(car);
+});
+</script>
+
+</body>
+</html>
