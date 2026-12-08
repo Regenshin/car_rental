@@ -1,0 +1,34 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/guide/layout,_N_T_/guide/page,_N_T_/guide"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/guide/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 64,
+    "slots": {
+      "children": {
+        "hints": 96,
+        "slots": {
+          "children": {
+            "hints": 160,
+            "slots": null
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/8fec8e98655402f521af8c89e56f388039ef14b393012f471f8588829160e191/$/guide",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/guide/page"
+    },
+    "isFallback": false
+  }
+}

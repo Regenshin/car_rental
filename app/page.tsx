@@ -335,7 +335,31 @@ export default function Home() {
   const [auth, setAuth] = useState(false)
   const [addCar, setAddCar] = useState(false)
   const [menu, setMenu] = useState(false)
+  const [brandsOpen, setBrandsOpen] = useState(false)
   const demoMode = !isSupabaseConfigured()
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    const requestedBrand = params.get('brand')
+    const action = params.get('add') === '1' ? 'add' : params.get('account') === '1' ? 'account' : null
+    let handledQuery = false
+
+    if (requestedBrand) {
+      setBrand(requestedBrand)
+      handledQuery = true
+    }
+    if (action === 'add') {
+      setAddCar(true)
+      handledQuery = true
+    } else if (action === 'account') {
+      setAuth(true)
+      handledQuery = true
+    }
+
+    if (handledQuery) {
+      window.history.replaceState(null, '', `${window.location.pathname}${window.location.hash}`)
+    }
+  }, [])
 
   useEffect(() => {
     if (demoMode) {
@@ -389,13 +413,36 @@ export default function Home() {
             <Link href="/contact" prefetch>Contact</Link>
             <Link href="/locations" prefetch>Locations</Link>
             <Link href="/guide" prefetch>Guide</Link>
-            <label className="flex items-center gap-1">
-              Brands <ChevronDown className="size-3" />
-              <select aria-label="Filter by brand" value={brand} onChange={e => { setBrand(e.target.value); document.getElementById('fleet')?.scrollIntoView({ behavior: 'smooth' }) }} className="absolute h-8 w-20 cursor-pointer opacity-0">
-                <option>All brands</option>
-                {brands.slice(1).map(value => <option key={value}>{value}</option>)}
-              </select>
-            </label>
+            <div className="relative">
+              <button
+                type="button"
+                aria-haspopup="true"
+                aria-expanded={brandsOpen}
+                onClick={() => setBrandsOpen(!brandsOpen)}
+                className="flex items-center gap-1"
+              >
+                Brands <ChevronDown className="size-3" />
+              </button>
+              {brandsOpen && (
+                <ul className="absolute left-0 top-full z-50 mt-3 min-w-48 rounded-lg border border-border bg-background p-2 shadow-xl">
+                  {brands.map(value => (
+                    <li key={value}>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setBrand(value)
+                          setBrandsOpen(false)
+                          document.getElementById('fleet')?.scrollIntoView({ behavior: 'smooth' })
+                        }}
+                        className="block w-full rounded-md px-3 py-2 text-left text-sm hover:bg-muted hover:text-primary"
+                      >
+                        {value}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
           </nav>
           <div className="flex items-center gap-2">
             <button onClick={() => setAddCar(true)} className="button-secondary hidden sm:flex">
@@ -410,15 +457,40 @@ export default function Home() {
           </div>
         </div>
         {menu && (
-          <div className="border-t border-border px-5 py-4 lg:hidden">
+          <nav aria-label="Home mobile navigation" className="border-t border-border px-5 py-4 lg:hidden">
             <div className="flex flex-col gap-4 text-sm">
-              <a href="#fleet" onClick={() => setMenu(false)}>Fleet</a>
-              <a href="#about" onClick={() => setMenu(false)}>About</a>
+              <Link href="/fleet" onClick={() => setMenu(false)}>Fleet</Link>
+              <Link href="/about" onClick={() => setMenu(false)}>About</Link>
+              <Link href="/testimonials" onClick={() => setMenu(false)}>Testimonials</Link>
+              <Link href="/contact" onClick={() => setMenu(false)}>Contact</Link>
+              <Link href="/locations" onClick={() => setMenu(false)}>Locations</Link>
+              <Link href="/guide" onClick={() => setMenu(false)}>Guide</Link>
+              <details>
+                <summary className="cursor-pointer">Browse by brand</summary>
+                <div className="mt-2 flex flex-col gap-3 pl-3">
+                  {brands.slice(1).map(value => (
+                    <button
+                      key={value}
+                      className="text-left"
+                      onClick={() => {
+                        setBrand(value)
+                        setMenu(false)
+                        document.getElementById('fleet')?.scrollIntoView({ behavior: 'smooth' })
+                      }}
+                    >
+                      {value}
+                    </button>
+                  ))}
+                </div>
+              </details>
               <button className="text-left text-primary" onClick={() => { setAddCar(true); setMenu(false) }}>
                 List a car
               </button>
+              <button className="text-left" onClick={() => { setAuth(true); setMenu(false) }}>
+                Account
+              </button>
             </div>
-          </div>
+          </nav>
         )}
       </header>
       {demoMode && (
