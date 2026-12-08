@@ -222,3 +222,34 @@ FAM | META SEQ | SST SEQ         | RANGE
   1 | 00000123 | 00000082 00000083 00000088 00000095 00000102 00000113 OBSOLETE SST
     |          | 00000082 00000083 00000088 00000095 00000102 00000113 SST DELETED
     |          | 00000084 00000093 00000099 00000107 00000119 META DELETED
+Time 2026-12-08T05:10:13.489348Z
+Commit 00000132 2397 keys in 29ms 866µs
+FAM | META SEQ | SST SEQ         | RANGE
+  0 | 00000129 | 00000128 SST    |                                                                             O                        | c44bdff4074eecdb-c44bdff4074eecdb (0 MiB, fresh, 38 bytes, 1 entries, 0 tombstones)
+  3 | 00000130 | 00000127 SST    | [==================================================================================================] | 017d11eb52e13436-fed70b1abecede05 (0 MiB, fresh, 333 bytes, 25 entries, 0 tombstones)
+  1 | 00000131 | 00000125 SST    | [==================================================================================================] | 00063010e2d59403-ffd497aa6f0f8d09 (0 MiB, fresh, 857319 bytes, 1917 entries, 0 tombstones)
+  2 | 00000132 | 00000126 SST    | [==================================================================================================] | 00063010e2d59403-ffea675d842c218e (0 MiB, fresh, 256885 bytes, 454 entries, 0 tombstones)
+Time 2026-12-08T05:18:03.971202Z
+Commit 00000140 1825 keys in 24ms 965µs
+FAM | META SEQ | SST SEQ         | RANGE
+  0 | 00000137 | 00000136 SST    |                                                                             O                        | c44bdff4074eecdb-c44bdff4074eecdb (0 MiB, fresh, 38 bytes, 1 entries, 0 tombstones)
+  2 | 00000138 | 00000133 SST    | [==================================================================================================] | 00af5bc7636d7c92-ff078261c00f822a (0 MiB, fresh, 500193 bytes, 340 entries, 0 tombstones)
+  1 | 00000139 | 00000135 SST    | [==================================================================================================] | 00063010e2d59403-ffc6fea73ecbf9f6 (0 MiB, fresh, 779396 bytes, 1470 entries, 0 tombstones)
+  3 | 00000140 | 00000134 SST    |  [========================================================================================]          | 04ea2a0df4c180cc-e6dfd814dcd30446 (0 MiB, fresh, 201 bytes, 14 entries, 0 tombstones)
+  0 | 00000142 | Compaction:
+  0 | 00000142 | MERGE (1 keys):
+  0 | 00000142 | 00000080 INPUT  |                                                                             O                        | c44bdff4074eecdb-c44bdff4074eecdb
+  0 | 00000142 | 00000089 INPUT  |                                                                             O                        | c44bdff4074eecdb-c44bdff4074eecdb
+  0 | 00000142 | 00000096 INPUT  |                                                                             O                        | c44bdff4074eecdb-c44bdff4074eecdb
+  0 | 00000142 | 00000103 INPUT  |                                                                             O                        | c44bdff4074eecdb-c44bdff4074eecdb
+  0 | 00000142 | 00000116 INPUT  |                                                                             O                        | c44bdff4074eecdb-c44bdff4074eecdb
+  0 | 00000142 | 00000128 INPUT  |                                                                             O                        | c44bdff4074eecdb-c44bdff4074eecdb
+  0 | 00000142 | 00000136 INPUT  |                                                                             O                        | c44bdff4074eecdb-c44bdff4074eecdb
+  0 | 00000142 | 00000141 OUTPUT |                                                                             O                        | c44bdff4074eecdb-c44bdff4074eecdb (compacted)
+Time 2026-12-08T05:18:04.018811Z
+Commit 00000143 1 keys in 15ms 20µs
+FAM | META SEQ | SST SEQ         | RANGE
+  0 | 00000142 | 00000141 SST    |                                                                             O                        | c44bdff4074eecdb-c44bdff4074eecdb (0 MiB, compacted, 38 bytes, 1 entries, 0 tombstones)
+  0 | 00000142 | 00000080 00000089 00000096 00000103 00000116 00000128 00000136 OBSOLETE SST
+    |          | 00000080 00000089 00000096 00000103 00000116 00000128 00000136 SST DELETED
+    |          | 00000081 00000090 00000097 00000104 00000117 00000129 00000137 META DELETED

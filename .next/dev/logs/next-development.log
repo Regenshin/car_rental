@@ -1,2 +1,11 @@
 {"timestamp":"00:00:00.792","source":"Server","level":"LOG","message":""}
 {"timestamp":"00:00:32.502","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:20:00.577","source":"Server","level":"LOG","message":"✓ Compiled in 241ms"}
+{"timestamp":"00:21:52.050","source":"Server","level":"LOG","message":"✓ Compiled in 105ms"}
+{"timestamp":"00:26:15.097","source":"Server","level":"LOG","message":"✓ Compiled in 215ms"}
+{"timestamp":"00:26:24.713","source":"Server","level":"LOG","message":"✓ Compiled in 132ms"}
+{"timestamp":"00:26:38.901","source":"Server","level":"LOG","message":"✓ Compiled in 38ms"}
+{"timestamp":"00:26:49.478","source":"Server","level":"LOG","message":"✓ Compiled in 43ms"}
+{"timestamp":"00:27:12.378","source":"Server","level":"LOG","message":"✓ Compiled in 36ms"}
+{"timestamp":"00:28:04.591","source":"Server","level":"LOG","message":"✓ Compiled in 97ms"}
+{"timestamp":"00:28:11.980","source":"Server","level":"LOG","message":"✓ Compiled in 66ms"}

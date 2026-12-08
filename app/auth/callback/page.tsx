@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
-import { createClient } from '@/lib/supabase/client'
+import { createClient, isSupabaseConfigured } from '@/lib/supabase/client'
 
 export default function AuthCallbackPage() {
   const callbackStarted = useRef(false)
@@ -15,6 +15,11 @@ export default function AuthCallbackPage() {
     let isActive = true
 
     const completeSignIn = async () => {
+      if (!isSupabaseConfigured()) {
+        if (isActive) setHasError(true)
+        return
+      }
+
       const code = new URLSearchParams(window.location.search).get('code')
       if (!code) {
         window.location.replace('/')
@@ -43,7 +48,7 @@ export default function AuthCallbackPage() {
     <main className="flex min-h-screen flex-col items-center justify-center gap-4 p-6 text-center">
       {hasError ? (
         <>
-          <p>We couldn&apos;t complete sign-in. Please return home and try again.</p>
+          <p>Sign-in is unavailable in demo mode. Configure Supabase to enable accounts.</p>
           <Link className="button-primary" href="/">
             Return home
           </Link>

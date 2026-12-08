@@ -42,7 +42,7 @@ This reads `package.json` and installs the dependencies recorded in `pnpm-lock.y
 
 ### 4. Create local environment variables
 
-Supabase-backed features need local credentials. Create a file named `.env.local` in the project root and add your Supabase project URL and publishable key. The development server can start without these values, but authentication and database features need them. Do not commit `.env.local`.
+The app runs in demo mode without Supabase credentials, using a sample fleet and clearly marked, non-persistent booking previews. To enable authentication and saved data, create a file named `.env.local` in the project root and add your Supabase project URL and publishable key. Do not commit `.env.local`.
 
 ```env
 NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
@@ -109,7 +109,7 @@ app/
   about/page.tsx           Company story
   testimonials/page.tsx    Customer stories
   contact/page.tsx         Contact form and support details
-  auth/callback/route.ts   Supabase OAuth/email callback
+  auth/callback/page.tsx   Supabase OAuth/email callback
 components/
   site-nav.tsx             Shared navigation and wheel logo
 lib/supabase/
@@ -177,9 +177,19 @@ Row Level Security is enabled. Public visitors can read available cars; users ca
 - `pnpm build` validates the Next.js production build.
 - Use the Vercel preview to test navigation, booking steps, auth entry points, and responsive layouts.
 
+### GitHub Pages deployment
+
+The GitHub Pages workflow builds a static site and does not require repository variables. Without Supabase configuration, the app uses demo mode with a sample fleet and non-persistent booking previews. To enable authentication and saved data, set these repository variables:
+
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (or `NEXT_PUBLIC_SUPABASE_ANON_KEY`)
+
+Add them under **Settings → Secrets and variables → Actions → Variables**. These `NEXT_PUBLIC_` values are included in the public site bundle; use only the Supabase project URL and publishable/anon key, never a secret or service-role key.
+
+In Supabase Auth URL Configuration, allow the deployed Pages URL with `/auth/callback` as a redirect URL. Re-run the Pages workflow after changing repository variables, because the values are embedded when the static site is built.
+
 For a full editing walkthrough, see [`docs/EDITING.md`](docs/EDITING.md).
 
 ## License
 
 Private project. Add your chosen license before public distribution.
-
